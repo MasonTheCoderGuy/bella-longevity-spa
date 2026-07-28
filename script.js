@@ -35,11 +35,9 @@
 
   function go(n, manual) {
     slides[idx].classList.remove('is-active');
-    labels[idx] && labels[idx].classList.remove('is-active');
     dots[idx].classList.remove('is-active');
     idx = (n + slides.length) % slides.length;
     slides[idx].classList.add('is-active');
-    labels[idx] && labels[idx].classList.add('is-active');
     dots[idx].classList.add('is-active');
     if (manual) restart();
   }
@@ -61,4 +59,18 @@
     el.style.transitionDelay = (Math.min(i % 4, 3) * 0.06) + 's';
     io.observe(el);
   });
+
+  /* --- Hero label menu: standalone modality list, gentle self-highlight
+         (decoupled from which photo is showing) --- */
+  const hl = Array.prototype.slice.call(document.querySelectorAll('.hero__labels li'));
+  if (hl.length) {
+    let li = 0;
+    hl.forEach((x) => x.classList.remove('is-active'));
+    hl[0].classList.add('is-active');
+    setInterval(() => {
+      hl[li].classList.remove('is-active');
+      li = (li + 1) % hl.length;
+      hl[li].classList.add('is-active');
+    }, 2200);
+  }
 })();
