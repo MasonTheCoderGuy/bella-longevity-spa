@@ -261,6 +261,12 @@ section[id]{scroll-margin-top:90px}
 }
 .pack__name{font-family:var(--serif);font-size:1.25rem;display:block}
 .pack__sub{font-size:.8rem;color:var(--muted)}
+.gift{margin-top:5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2.6rem 3rem;background:#fff;box-shadow:0 4px 20px rgba(34,31,28,.04);scroll-margin-top:100px}
+.gift__sub{color:var(--muted);margin-top:.8rem;max-width:520px}
+.gift__btn{flex-shrink:0}
+.gift__text{flex:1}
+.gift__note{color:var(--muted);font-size:.9rem;margin-top:1.4rem}
+@media(max-width:760px){.gift{flex-direction:column;align-items:flex-start;padding:2rem 1.5rem}.gift__btn{width:100%;text-align:center}}
 .pack__price{font-family:var(--serif);font-size:1.7rem;color:var(--gold)}
 
 /* ===== EXPERIENCE ===== */
@@ -393,3 +399,4 @@ section[id]{scroll-margin-top:90px}
   .shift__arrow{transform:rotate(90deg);margin:.2rem 0}
   .shift__from .symptoms__list{justify-content:center}
 }
+.shift[hidden]{display:none!important}
